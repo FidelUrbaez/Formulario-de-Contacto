@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Contacto - Generador QR</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Formulario de Contacto</h1>
+            <p>Complete la información y genere un código QR para guardar el contacto</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Formulario -->
+            <div class="form-section">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="firstName">
+                            <i class="icon">Persona</i>
+                            Nombre *
+                        </label>
+                        <input type="text" id="firstName" name="firstName" required 
+                               placeholder="Ingrese el nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">
+                            <i class="icon">Familia</i>
+                            Apellido *
+                        </label>
+                        <input type="text" id="lastName" name="lastName" required 
+                               placeholder="Ingrese el apellido">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="icon">Tel</i>
+                            Teléfono *
+                        </label>
+                        <input type="tel" id="phone" name="phone" required 
+                               placeholder="+57 300 123 4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="icon">@</i>
+                            Email
+                        </label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="ejemplo@correo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">
+                            <i class="icon">Org</i>
+                            Empresa
+                        </label>
+                        <input type="text" id="company" name="company" 
+                               placeholder="Nombre de la empresa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">
+                            <i class="icon">Pos</i>
+                            Cargo
+                        </label>
+                        <input type="text" id="position" name="position" 
+                               placeholder="Cargo o posición">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">
+                            <i class="icon">Web</i>
+                            Sitio Web
+                        </label>
+                        <input type="url" id="website" name="website" 
+                               placeholder="https://www.ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">
+                            <i class="icon">Loc</i>
+                            Dirección
+                        </label>
+                        <textarea id="address" name="address" rows="2" 
+                                  placeholder="Dirección completa"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">
+                            <i class="icon">Nota</i>
+                            Notas adicionales
+                        </label>
+                        <textarea id="notes" name="notes" rows="3" 
+                                  placeholder="Información adicional del contacto"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="icon">QR</i>
+                            Generar Código QR
+                        </button>
+                        <button type="button" id="clearForm" class="btn-secondary">
+                            <i class="icon">X</i>
+                            Limpiar Formulario
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sección del código QR -->
+            <div class="qr-section" id="qrSection" style="display: none;">
+                <div class="qr-container">
+                    <h2>Código QR Generado</h2>
+                    <div class="qr-code-wrapper">
+                        <canvas id="qrcode"></canvas>
+                    </div>
+                    <p class="qr-instructions">
+                        <strong>Instrucciones:</strong><br>
+                        1. Escanee el código QR con su celular<br>
+                        2. Se abrirá automáticamente el formulario de contacto<br>
+                        3. Presione "Agregar" para guardar en su agenda
+                    </p>
+                    <div class="qr-actions">
+                        <button id="downloadQR" class="btn-primary">
+                            <i class="icon">↓</i>
+                            Descargar QR
+                        </button>
+                        <button id="generateAnother" class="btn-secondary">
+                            <i class="icon">+</i>
+                            Generar Otro
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información del contacto generado -->
+        <div class="contact-preview" id="contactPreview" style="display: none;">
+            <h3>Vista previa del contacto</h3>
+            <div id="contactDetails"></div>
+        </div>
+
+        <footer>
+            <p>© 2025 - Generador de Códigos QR para Contactos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
